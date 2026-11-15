@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Data;
@@ -12,8 +13,9 @@ import lombok.Data;
 @Data 
 @Entity 
 @Table(name="Modelo_caja_fuerte")
-public class ModeloCajaFuerteEntity extends BaseEntity{
+public class ModeloCajaFuerteEntity{
 
+    @Id 
     private String referencia;
     private String descripcion;
     private Double capacidad;

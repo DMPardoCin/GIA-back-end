@@ -10,5 +10,5 @@ import com.example.gia.entities.CompraEntity;
 
 @Repository 
 public interface CompraRepository extends JpaRepository<CompraEntity,Long>{
-    List<CompraEntity> findByFecha(LocalDate fecha);
+    public List<CompraEntity> findByFecha(LocalDate fecha);
 }

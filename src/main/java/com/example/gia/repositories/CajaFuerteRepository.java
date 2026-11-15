@@ -5,8 +5,8 @@ import com.example.gia.entities.CajaFuerteEntity;
 import com.example.gia.entities.EstadoCajaFuerte;
 
 @Repository
-public interface CajaFuerteRepository extends JpaRepository<CajaFuerteEntity,Long>{
-    CajaFuerteEntity findBySerial(String serial);
-    CajaFuerteEntity findByReferencia(String referencia);
-    CajaFuerteEntity findByEstado(EstadoCajaFuerte estado);
+public interface CajaFuerteRepository extends JpaRepository<CajaFuerteEntity,String>{
+    public CajaFuerteEntity findBySerial(String serial);
+    public CajaFuerteEntity findByReferencia(String referencia);
+    public CajaFuerteEntity findByEstado(EstadoCajaFuerte estado);
 }

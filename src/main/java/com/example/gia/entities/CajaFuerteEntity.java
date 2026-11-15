@@ -1,6 +1,7 @@
 package com.example.gia.entities;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
@@ -11,6 +12,9 @@ import lombok.Data;
 @Entity 
 @Table(name="Caja_fuerte")
 public class CajaFuerteEntity extends BaseEntity{
+    
+    @Id 
+    private String serial;
     private Double precio;
     private EstadoCajaFuerte estado;
     private String observaciones;

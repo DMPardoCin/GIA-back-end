@@ -7,7 +7,7 @@ import com.example.gia.entities.ClienteEntity;
 
 @Repository 
 public interface ClienteRepository extends JpaRepository<ClienteEntity,Long>{
-    ClienteEntity findByCedula(String cedula);
-    ClienteEntity findByEmail(String email);
-    ClienteEntity findByTelefono(String telefono);
+    public ClienteEntity findByCedula(String cedula);
+    public ClienteEntity findByEmail(String email);
+    public ClienteEntity findByTelefono(String telefono);
 }

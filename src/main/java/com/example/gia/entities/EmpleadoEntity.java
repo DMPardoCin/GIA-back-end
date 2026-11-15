@@ -3,6 +3,7 @@ package com.example.gia.entities;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
@@ -10,6 +11,10 @@ import jakarta.persistence.Table;
 @Entity 
 @Table(name="Empleado")
 public class EmpleadoEntity extends PersonaEntity{
+
+    @Column(unique = true)
+    private String cedula;
+    
     private CargoEmpleado cargo;
     
     @OneToMany (mappedBy = "empleado")
