@@ -27,8 +27,10 @@ public class ClienteService {
     @Transactional 
     public ClienteEntity createCliente(ClienteEntity cliente)throws IllegalOperationException{
         log.info("Iniciando creacion de cliente");
-        if(!(cliente.getNombre().isBlank())&& !cliente.getEmail().isBlank()&& !cliente.getTelefono().isBlank()&&
-         !cliente.getCedula().isBlank()){
+        if(cliente != null && cliente.getNombre() != null && !cliente.getNombre().isBlank()
+                && cliente.getEmail() != null && !cliente.getEmail().isBlank()
+                && cliente.getTelefono() != null && !cliente.getTelefono().isBlank()
+                && cliente.getCedula() != null && !cliente.getCedula().isBlank()){
             return clienteRepository.save(cliente);
         }else{
             throw new IllegalOperationException("Todos los campos deben estar llenos");

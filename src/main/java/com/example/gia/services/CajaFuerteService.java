@@ -29,7 +29,8 @@ public class CajaFuerteService {
     public CajaFuerteEntity createCajaFuerte(CajaFuerteEntity cajaFuerte)throws IllegalOperationException{
         log.info("Iniciando creacion de caja fuerte");
         //recibe observaciones y precio por parametro
-        if(!(cajaFuerte.getObservaciones().isBlank())&& cajaFuerte.getPrecio()!=null){
+        if(cajaFuerte != null && cajaFuerte.getObservaciones() != null
+                && !cajaFuerte.getObservaciones().isBlank() && cajaFuerte.getPrecio()!=null){
             //el formato del serial es CF-0000 este se asigna desde la base de datos
             EstadoCajaFuerte estado=EstadoCajaFuerte.EN_FABRICACION;
             cajaFuerte.setEstado(estado);
