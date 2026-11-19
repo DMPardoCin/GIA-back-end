@@ -10,9 +10,9 @@ import com.example.gia.entities.EmpleadoEntity;
 
 @Repository 
 public interface EmpleadoRepository extends JpaRepository<EmpleadoEntity,Long>{
-    public EmpleadoEntity findByCedula(String cedula);
-    public EmpleadoEntity findByTelefono(String telefono0);
-    public EmpleadoEntity findByEmail(String email);
-    public List<EmpleadoEntity> findByCargo(CargoEmpleado cargo);
+    public Optional<EmpleadoEntity> findByCedula(String cedula);
+    public Optional<EmpleadoEntity> findByTelefono(String telefono0);
+    public Optional<EmpleadoEntity> findByEmail(String email);
+    public Optional<EmpleadoEntity> findByCargo(CargoEmpleado cargo);
 
 }

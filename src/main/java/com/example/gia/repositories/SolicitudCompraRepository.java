@@ -9,6 +9,6 @@ import org.springframework.stereotype.Repository;
 import com.example.gia.entities.SolicitudCompraEntity;
 
 @Repository 
-public interface SolicitudCompraRepository extends JpaRepository<SolicitudCompraEntity,String>{
+public interface SolicitudCompraRepository extends JpaRepository<SolicitudCompraEntity,Long>{
     List<SolicitudCompraEntity> findByFecha(LocalDate fecha);
 }

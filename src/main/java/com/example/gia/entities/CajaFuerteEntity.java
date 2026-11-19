@@ -1,11 +1,13 @@
 package com.example.gia.entities;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
 import lombok.Data;
 
 @Data 
@@ -14,6 +16,8 @@ import lombok.Data;
 public class CajaFuerteEntity extends BaseEntity{
     
     @Id 
+    @Column(name = "serial", insertable = false, updatable = false)
+    @Generated(event = EventType.INSERT)
     private String serial;
     private Double precio;
     private EstadoCajaFuerte estado;
@@ -21,6 +25,6 @@ public class CajaFuerteEntity extends BaseEntity{
 
     @ManyToOne 
     @JoinColumn (name="referencia") 
-    private ModeloCajaFuerteEntity modelo;
+    private ModeloCajaFuerteEntity referencia;
 
 }

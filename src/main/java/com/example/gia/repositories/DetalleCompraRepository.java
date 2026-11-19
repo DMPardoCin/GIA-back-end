@@ -9,6 +9,6 @@ import com.example.gia.entities.DetalleCompraEntity;
 
 @Repository 
 public interface DetalleCompraRepository extends JpaRepository<DetalleCompraEntity,Long>{
-    public List<DetalleCompraEntity> findByProveedorId(Long id);
-    public List<DetalleCompraEntity>findByNombreArticulo(String nombreArticulo);
+    public Optional<DetalleCompraEntity> findByProveedorId(Long id);
+    public Optional<DetalleCompraEntity> findByNombreArticulo(String nombreArticulo);
 }

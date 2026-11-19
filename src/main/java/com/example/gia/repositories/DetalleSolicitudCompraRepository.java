@@ -11,6 +11,6 @@ import com.example.gia.entities.TipoArticulo;
 @Repository 
 public interface DetalleSolicitudCompraRepository extends JpaRepository<DetalleSolicitudCompraEntity,Long>{
     
-    public List<DetalleSolicitudCompraEntity> findByTipo(TipoArticulo tipo);
-    public List<DetalleSolicitudCompraEntity> findByNombre(String nombre);
+    public Optional<DetalleSolicitudCompraEntity> findByTipo(TipoArticulo tipo);
+    public Optional<DetalleSolicitudCompraEntity> findByNombreArticulo(String nombre);
 }

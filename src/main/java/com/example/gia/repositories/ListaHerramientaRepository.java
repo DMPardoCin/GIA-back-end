@@ -9,6 +9,6 @@ import com.example.gia.entities.ListaHerramientaEntity;
 
 @Repository 
 public interface ListaHerramientaRepository extends JpaRepository<ListaHerramientaEntity,Long>{
-    public List<ListaHerramientaEntity> findByModeloReferencia(String referencia);
-    public List<ListaHerramientaEntity> findByHerramientaId(Long id);
+    public Optional<ListaHerramientaEntity> findByModeloReferencia(String referencia);
+    public Optional<ListaHerramientaEntity> findByHerramientaId(Long id);
 }

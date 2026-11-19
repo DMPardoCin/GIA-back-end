@@ -11,6 +11,6 @@ import com.example.gia.entities.TipoHerramienta;
 
 @Repository 
 public interface HerramientaRepository extends JpaRepository<HerramientaEntity,Long>{
-    public List<HerramientaEntity> findByTipo(TipoHerramienta tipo);
-    public HerramientaEntity findByNombre(String nombre);
+    public Optional<HerramientaEntity> findByTipo(TipoHerramienta tipo);
+    public Optional<HerramientaEntity> findByNombre(String nombre);
 }
