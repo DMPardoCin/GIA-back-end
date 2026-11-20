@@ -13,7 +13,7 @@ import lombok.Data;
 @Data 
 @Entity 
 @Table(name="Caja_fuerte")
-public class CajaFuerteEntity extends BaseEntity{
+public class CajaFuerteEntity {
     
     @Id 
     @Column(name = "serial", insertable = false, updatable = false)
@@ -25,6 +25,6 @@ public class CajaFuerteEntity extends BaseEntity{
 
     @ManyToOne 
     @JoinColumn (name="referencia") 
-    private ModeloCajaFuerteEntity referencia;
+    private ModeloCajaFuerteEntity modelo;
 
 }

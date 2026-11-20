@@ -61,19 +61,19 @@ public class ListaHerramientaService {
 
     @Transactional(readOnly = true)
     public List<ListaHerramientaEntity> getByModeloReferencia(String referencia) throws EntityNotFoundException{
-        Optional<ListaHerramientaEntity> listaHerramienta=listaHerramientaRepository.findByModeloReferencia(referencia);
-        if(herramienta.isEmpty()){
-            throw new EntityNotFoundException("no se encuentra la lista de herramientas con ese modelo")
+        List<ListaHerramientaEntity> listaHerramientas=listaHerramientaRepository.findByModeloReferencia(referencia);
+        if(listaHerramientas.isEmpty()){
+            throw new EntityNotFoundException("no hay lista de herramientas para esa referencia");
         }
-        return herramienta.get();
+        return listaHerramientas;
     }
 
     @Transactional(readOnly = true)
     public List<ListaHerramientaEntity> getByHerramientaId(Long herramientaId) throws EntityNotFoundException{
-        Optional<ListaHerramientaEntity> listaHerramienta=listaHerramientaRepository.findByHerramientaId(herramientaId);
-        if(herramienta.isEmpty()){
-            throw new EntityNotFoundException("no se encuentra la lista de herramientas con ese id de herramienta")
+        List<ListaHerramientaEntity> listaHerramientas=listaHerramientaRepository.findByHerramientaId(herramientaId);
+        if(listaHerramientas.isEmpty()){
+            throw new EntityNotFoundException("no se encuentran lista de herramientas para ese id de herramienta");
         }
-        return herramienta.get();
+        return listaHerramientas;
     }
 }

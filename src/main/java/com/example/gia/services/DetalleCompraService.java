@@ -69,20 +69,20 @@ public class DetalleCompraService {
     }
 
     @Transactional(readOnly = true)
-    public List<DetalleCompraEntity> getByProveedor(Long proveedorId) throws EntityNotFoundException{
-        Optional<DetalleCompraEntity> detalleCompra=detalleCompraRepository.findByProveedorId(proveedorId);
-        if(detalleCompra.isEmpty()){
+    public List<DetalleCompraEntity> getByProveedor(Long proveedorId) throws EntityNotFoundException {
+        List<DetalleCompraEntity> detalles = detalleCompraRepository.findByProveedorId(proveedorId);
+        if (detalles.isEmpty()) {
             throw new EntityNotFoundException("No se encuentra detalle de compra con ese id de proveedor");
         }
-        return detalleCompra.get();
+        return detalles;
     }
 
     @Transactional(readOnly = true)
-    public List<DetalleCompraEntity> getByNombreArticulo(String nombreArticulo) throws EntityNotFoundException{
-       Optional<DetalleCompraEntity> detalleCompra=detalleCompraRepository.findByNombreArticulo(proveedorId);
-        if(detalleCompra.isEmpty()){
+    public List<DetalleCompraEntity> getByNombreArticulo(String nombreArticulo) throws EntityNotFoundException {
+        List<DetalleCompraEntity> detalles = detalleCompraRepository.findByNombreArticulo(nombreArticulo);
+        if (detalles.isEmpty()) {
             throw new EntityNotFoundException("No se encuentra detalle de compra con ese nombre de articulo");
         }
-        return detalleCompra.get(); 
+        return detalles;
     }
 }

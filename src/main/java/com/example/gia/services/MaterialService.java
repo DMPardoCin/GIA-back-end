@@ -59,12 +59,12 @@ public class MaterialService {
     }
 
     @Transactional(readOnly = true)
-    public MaterialEntity buscarPorNombre(String nombre) {
+    public MaterialEntity getByNombre(String nombre) {
         return materialRepository.findByNombre(nombre);
     }
 
     @Transactional(readOnly = true)
-    public List<MaterialEntity> buscarPorTipo(TipoMaterial tipo) {
+    public List<MaterialEntity> getByTipo(TipoMaterial tipo) {
         return materialRepository.findByTipo(tipo);
     }
 }

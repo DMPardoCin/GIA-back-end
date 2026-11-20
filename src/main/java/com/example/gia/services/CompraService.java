@@ -56,20 +56,21 @@ public class CompraService {
     }
 
     @Transactional(readOnly = true)
-    public List<CompraEntity> getByFecha(LocalDate fecha) {
-        Optional<CompraEntity> compra=compraRepository.findByFecha(fecha);
-        if(compra.isEmpty()){
-            throw new EntityNotFoundException("no se encuentran compras en esa fecha")
+    public List<CompraEntity> getByFecha(LocalDate fecha) throws EntityNotFoundException{
+        List<CompraEntity> compras=compraRepository.findByFecha(fecha);
+        if(compras.isEmpty()){
+            throw new EntityNotFoundException("no se encunetran compras en esa fecha");
         }
-        return compra.get();
+        return compras;
     }
 
     @Transactional
-    public List<CompraEntity> getAll() throws EntityNotFoundException(){
-        Optional<CompraEntity> compra=compraRepository.findAll();
-        if(compra.isEmpty()){
+    public List<CompraEntity> getAll()throws EntityNotFoundException{
+        List<CompraEntity> compras=compraRepository.findAll();
+        if(compras.isEmpty()){
             throw new EntityNotFoundException("no hay compras registradas");
+
         }
-        return compra.get();
+        return compras;
     }
 }

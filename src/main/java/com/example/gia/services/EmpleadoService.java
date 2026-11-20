@@ -69,37 +69,28 @@ public class EmpleadoService {
 
     @Transactional(readOnly = true)
     public EmpleadoEntity getByCedula(String cedula) throws EntityNotFoundException{
-        Optional<EmpleadoEntity> empleado=empleadoRepository.findByCedula(cedula);
-        if(empleado.isEmpty()){
-            throw new EntityNotFoundException("no se encuentra empleado con esa cedula");
-        }
-        return empleado.get();
+        EmpleadoEntity empleado=empleadoRepository.findByCedula(cedula);
+        return empleado;
     }
 
     @Transactional(readOnly = true)
     public EmpleadoEntity getByEmail(String email) throws EntityNotFoundException{
-        Optional<EmpleadoEntity> empleado=empleadoRepository.findByEmail(email);
-        if(empleado.isEmpty()){
-            throw new EntityNotFoundException("no se encuentra empleado con ese email");
-        }
-        return empleado.get();
+        EmpleadoEntity empleado=empleadoRepository.findByEmail(email);
+        return empleado;
     }
 
     @Transactional(readOnly = true)
     public EmpleadoEntity getByTelefono(String telefono) throws EntityNotFoundException{
-        Optional<EmpleadoEntity> empleado=empleadoRepository.findByTelefono(telefono);
-        if(empleado.isEmpty()){
-            throw new EntityNotFoundException("no se encuentra empleado con ese telefono");
-        }
-        return empleado.get();
+        EmpleadoEntity empleado=empleadoRepository.findByTelefono(telefono);
+        return empleado;
     }
 
     @Transactional(readOnly = true)
     public List<EmpleadoEntity> getByCargo(CargoEmpleado cargo) throws EntityNotFoundException{
-        Optional<EmpleadoEntity> empleado=empleadoRepository.findByCargo(cargo);
-        if(empleado.isEmpty()){
-            throw new EntityNotFoundException("no se encuentran empleados con ese cargo");
+        List<EmpleadoEntity> empleados=empleadoRepository.findByCargo(cargo);
+        if(empleados.isEmpty()){
+            throw new EntityNotFoundException("no existen empleados con este cargo");
         }
-        return empleado.get();
+        return empleados;
     }
 }

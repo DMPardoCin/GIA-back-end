@@ -67,19 +67,19 @@ public class DetalleSolicitudCompraService {
 
     @Transactional(readOnly = true)
     public List<DetalleSolicitudCompraEntity> getByTipo(TipoArticulo tipo) throws EntityNotFoundException {
-        Optional<DetalleSolicitudCompraEntity> detalleSolicitudCompra=detalleSolicitudCompraRepository.findByTipo(tipo);
+        List<DetalleSolicitudCompraEntity> detalleSolicitudCompra=detalleSolicitudCompraRepository.findByTipo(tipo);
         if(detalleSolicitudCompra.isEmpty()){
-            throw new EntityNotFoundException("no se encunetra detalle de solicitud de compra con ese tipo");
+            throw new EntityNotFoundException("no se encuentran detalles de solicitud de compra con ese tipo");
         }
-        return detalleSolicitudCompra.get();
+        return detalleSolicitudCompra;
     }
 
     @Transactional(readOnly = true)
     public List<DetalleSolicitudCompraEntity> getByNombreArticulo(String nombre) throws EntityNotFoundException{
-        Optional<DetalleSolicitudCompraEntity> detalleSolicitudCompra=detalleSolicitudCompraRepository.findByNombreArticulo(nombre);
+        List<DetalleSolicitudCompraEntity> detalleSolicitudCompra=detalleSolicitudCompraRepository.findByNombreArticulo(nombre);
         if(detalleSolicitudCompra.isEmpty()){
-            throw new EntityNotFoundException("no se encunetra detalle de solicitud de compra con ese nombre de articulo");
+            throw new EntityNotFoundException("no se encuentran detalles de solicitud de compra con ese nombre de articulo");
         }
-        return detalleSolicitudCompra.get();
+        return detalleSolicitudCompra;
     }
 }

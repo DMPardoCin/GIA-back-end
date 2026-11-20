@@ -61,19 +61,16 @@ public class HerramientaService {
 
     @Transactional(readOnly = true)
     public HerramientaEntity getByNombre (String nombre) throws EntityNotFoundException{
-        Optional<HerramientaEntity> herramienta=herramientaRepository.findByNombre(nombre);
-        if(herramienta.isEmpty()){
-            throw new EntityNotFoundException("no se encontro herramienta con ese nombre");
-        }
-        return herramienta.get();
+        HerramientaEntity herramienta=herramientaRepository.findByNombre(nombre);
+        return herramienta;
     }
 
     @Transactional(readOnly = true)
     public List<HerramientaEntity> getByTipo(TipoHerramienta tipo) throws EntityNotFoundException{
-        Optional<HerramientaEntity> herramienta=herramientaRepository.findByTipo(tipo);
-        if(herramienta.isEmpty()){
-            throw new EntityNotFoundException("no se encontraron herramientas con ese tipo");
+        List<HerramientaEntity> herramientas=herramientaRepository.findByTipo(tipo);
+        if(herramientas.isEmpty()){
+            throw new EntityNotFoundException("no hay herramientas de ese tipo registradas");
         }
-        return herramienta.get();
+        return herramientas;
     }
 }

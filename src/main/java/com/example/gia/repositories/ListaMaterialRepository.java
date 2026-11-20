@@ -9,6 +9,6 @@ import com.example.gia.entities.ListaMaterialEntity;
 
 @Repository 
 public interface ListaMaterialRepository extends JpaRepository<ListaMaterialEntity,Long>{
-    public List<ListaMaterialEntity> findByModeloReferencia(String referencia);
-    public List<ListaMaterialEntity> findByMaterialId(Long id);
+    List<ListaMaterialEntity> findByModeloReferencia(String referencia);
+    List<ListaMaterialEntity> findByMaterialId(Long id);
 }

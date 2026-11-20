@@ -67,17 +67,17 @@ public class PrestamoHerramientaService {
     }
 
     @Transactional(readOnly = true)
-    public List<PrestamoHerramientaEntity> buscarPorFechaPrestamo(LocalDate fecha) {
+    public List<PrestamoHerramientaEntity> getByFechaPrestamo(LocalDate fecha) {
         return prestamoHerramientaRepository.findByFechaPrestamo(fecha);
     }
 
     @Transactional(readOnly = true)
-    public List<PrestamoHerramientaEntity> buscarPorEmpleado(Long empleadoId) {
+    public List<PrestamoHerramientaEntity> getByEmpleadoId(Long empleadoId) {
         return prestamoHerramientaRepository.findByEmpleadoId(empleadoId);
     }
 
     @Transactional(readOnly = true)
-    public List<PrestamoHerramientaEntity> buscarPorHerramienta(Long herramientaId) {
+    public List<PrestamoHerramientaEntity> getByHerramientaId(Long herramientaId) {
         return prestamoHerramientaRepository.findByHerramientaId(herramientaId);
     }
 }

@@ -58,12 +58,12 @@ public class ListaMaterialService {
     }
 
     @Transactional(readOnly = true)
-    public List<ListaMaterialEntity> buscarPorModelo(String referencia) {
+    public List<ListaMaterialEntity> getByModelo(String referencia) {
         return listaMaterialRepository.findByModeloReferencia(referencia);
     }
 
     @Transactional(readOnly = true)
-    public List<ListaMaterialEntity> buscarPorMaterial(Long materialId) {
+    public List<ListaMaterialEntity> getByMaterial(Long materialId) {
         return listaMaterialRepository.findByMaterialId(materialId);
     }
 }

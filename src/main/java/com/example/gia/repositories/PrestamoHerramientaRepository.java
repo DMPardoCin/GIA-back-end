@@ -10,7 +10,7 @@ import com.example.gia.entities.PrestamoHerramientaEntity;
 
 @Repository 
 public interface PrestamoHerramientaRepository extends JpaRepository<PrestamoHerramientaEntity,Long>{
-    public List<PrestamoHerramientaEntity> findByFechaPrestamo(LocalDate fecha);
-    public List<PrestamoHerramientaEntity> findByEmpleadoId(Long id);
-    public List<PrestamoHerramientaEntity> findByHerramientaId(Long id);
+    List<PrestamoHerramientaEntity> findByFechaPrestamo(LocalDate fecha);
+    List<PrestamoHerramientaEntity> findByEmpleadoId(Long id);
+    List<PrestamoHerramientaEntity> findByHerramientaId(Long id);
 }

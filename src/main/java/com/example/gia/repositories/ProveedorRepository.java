@@ -7,9 +7,9 @@ import com.example.gia.entities.ProveedorEntity;
 
 @Repository 
 public interface ProveedorRepository extends JpaRepository<ProveedorEntity,Long>{
-    public ProveedorEntity findByNIT(String NIT);
-    public ProveedorEntity findByNombre(String nombre); //hay que asegurarse de que sea atributo único
-    public ProveedorEntity findByEmail(String email);
-    public ProveedorEntity findByTelefono(String telefono);
+    ProveedorEntity findByNIT(String NIT);
+    ProveedorEntity findByNombre(String nombre); //hay que asegurarse de que sea atributo único
+    ProveedorEntity findByEmail(String email);
+    ProveedorEntity findByTelefono(String telefono);
 
 }
