@@ -30,7 +30,7 @@ public class ClienteService {
         if(cliente != null && cliente.getNombre() != null && !cliente.getNombre().isBlank()
                 && cliente.getEmail() != null && !cliente.getEmail().isBlank()
                 && cliente.getTelefono() != null && !cliente.getTelefono().isBlank()
-                && cliente.getCedula() != null && !cliente.getCedula().isBlank()){
+                && cliente.getIdentificacion() != null && !cliente.getIdentificacion().isBlank()){
             return clienteRepository.save(cliente);
         }else{
             throw new IllegalOperationException("Todos los campos deben estar llenos");
@@ -57,8 +57,8 @@ public class ClienteService {
         if(cliente.getTelefono()!=null){
             existingCliente.setTelefono(cliente.getTelefono());
         }
-        if(cliente.getCedula()!=null){
-            existingCliente.setCedula(cliente.getCedula());
+        if(cliente.getIdentificacion()!=null){
+            existingCliente.setIdentificacion(cliente.getIdentificacion());
         }
 
         log.info("termina proceso de actualizacion de cliente");

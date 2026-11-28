@@ -8,6 +8,6 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data 
 public class ItemInventarioEntity extends BaseEntity {
-    private int cantidad;
+    private Integer cantidad;
     private String nombre;
 }

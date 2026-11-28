@@ -11,16 +11,16 @@ import com.example.gia.entities.ClienteEntity;
 
 @Repository 
 public interface ClienteRepository extends JpaRepository<ClienteEntity,Long>{
-    public ClienteEntity findByCedula(String cedula);
+    public ClienteEntity findByIdentificacion(String identificacion);
     public ClienteEntity findByEmail(String email);
     public ClienteEntity findByTelefono(String telefono);
 
     @Query("""
             SELECT c FROM ClienteEntity c
-            WHERE (:cedula IS NULL OR LOWER(c.cedula) LIKE LOWER(CONCAT('%', :cedula, '%')))
+            WHERE (:identificacion IS NULL OR LOWER(c.identificacion) LIKE LOWER(CONCAT('%', :identificacion, '%')))
               AND (:email IS NULL OR LOWER(c.email) LIKE LOWER(CONCAT('%', :email, '%')))
               AND (:telefono IS NULL OR LOWER(c.telefono) LIKE LOWER(CONCAT('%', :telefono, '%')))
             """)
-    List<ClienteEntity> buscar(@Param("cedula") String cedula, @Param("email") String email, 
+    List<ClienteEntity> buscar(@Param("identificacion") String identificacion, @Param("email") String email, 
     @Param("telefono") String telefono);
 }

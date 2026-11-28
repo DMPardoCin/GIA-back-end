@@ -12,8 +12,6 @@ import lombok.Data;
 public class DetalleCompraEntity extends DetalleArticuloEntity{
 
     private Double precio;
-    private String nombreArticulo;
-    
     @ManyToOne //relacion unidireccional
     private ProveedorEntity proveedor;
 

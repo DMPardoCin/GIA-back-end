@@ -10,5 +10,5 @@ import lombok.Data;
 @Table(name="Cliente")
 public class ClienteEntity extends PersonaEntity{
     @Column(unique = true)
-    private String cedula;
+    private String identificacion; //identificacion es mas general por si es persona natural o juridica
 }
