@@ -1,0 +1,65 @@
+package com.example.gia.controllers;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.gia.dtos.ClienteDTO;
+import com.example.gia.entities.ClienteEntity;
+import com.example.gia.exceptions.EntityNotFoundException;
+import com.example.gia.exceptions.IllegalOperationException;
+import com.example.gia.services.ClienteService;
+
+@RestController
+@RequestMapping("cliente")
+public class ClienteController {
+
+    @Autowired
+    private ClienteService clienteService;
+
+    @Autowired
+    private ModelMapper modelMapper;
+
+    @GetMapping("/buscar")
+    @ResponseStatus(code = HttpStatus.OK)
+    public List<ClienteDTO> buscar(@RequestParam(required = false) String identificacion,
+            @RequestParam(required = false) String email,
+            @RequestParam(required = false) String telefono) {
+        return clienteService.buscar(identificacion, email, telefono).stream()
+                .map(cliente -> modelMapper.map(cliente, ClienteDTO.class))
+                .collect(Collectors.toList());
+    }
+
+    @PostMapping
+    @ResponseStatus(code = HttpStatus.CREATED)
+    public ClienteDTO create(@RequestBody ClienteDTO dto) throws IllegalOperationException {
+        ClienteEntity entity = clienteService.createCliente(modelMapper.map(dto, ClienteEntity.class));
+        return modelMapper.map(entity, ClienteDTO.class);
+    }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(code = HttpStatus.OK)
+    public ClienteDTO update(@PathVariable Long id, @RequestBody ClienteDTO dto) throws EntityNotFoundException {
+        ClienteEntity entity = clienteService.updateCliente(id, modelMapper.map(dto, ClienteEntity.class));
+        return modelMapper.map(entity, ClienteDTO.class);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(code = HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) throws EntityNotFoundException {
+        clienteService.deleteCliente(id);
+    }
+}
