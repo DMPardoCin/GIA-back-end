@@ -16,34 +16,34 @@ import org.springframework.transaction.annotation.Transactional;
 
 import lombok.extern.slf4j.Slf4j;
 
-@Service 
-@Slf4j 
+@Service
+@Slf4j
 public class CajaFuerteService {
 
-    @Autowired 
+    @Autowired
     private CajaFuerteRepository cajaFuerteRepository;
 
-    private TextoUtils textoUtils=new TextoUtils();
+    private TextoUtils textoUtils = new TextoUtils();
 
-
-    @Transactional 
-    public CajaFuerteEntity createCajaFuerte(CajaFuerteEntity cajaFuerte)throws IllegalOperationException{
+    @Transactional
+    public CajaFuerteEntity createCajaFuerte(CajaFuerteEntity cajaFuerte) throws IllegalOperationException {
         log.info("Iniciando creacion de caja fuerte");
-        //recibe observaciones y precio por parametro
-        if(cajaFuerte != null && cajaFuerte.getObservaciones() != null
-                && !cajaFuerte.getObservaciones().isBlank() && cajaFuerte.getPrecio()!=null){
-            //el formato del serial es CF-0000 este se asigna desde la base de datos
-            EstadoCajaFuerte estado=EstadoCajaFuerte.EN_FABRICACION;
+        // recibe observaciones y precio por parametro
+        if (cajaFuerte.getModelo() != null && cajaFuerte.getObservaciones() != null
+                && !cajaFuerte.getObservaciones().isBlank() && cajaFuerte.getPrecio() != null) {
+            // el formato del serial es CF-0000 este se asigna desde la base de datos
+            EstadoCajaFuerte estado = EstadoCajaFuerte.EN_FABRICACION;
             cajaFuerte.setEstado(estado);
             return cajaFuerteRepository.save(cajaFuerte);
-        }else{
+        } else {
             throw new IllegalOperationException("Todos los campos deben estar llenos");
         }
 
-    }  
+    }
 
-    @Transactional 
-    public CajaFuerteEntity updateCajaFuerte(String serial, CajaFuerteEntity cajaFuerte)throws EntityNotFoundException{
+    @Transactional
+    public CajaFuerteEntity updateCajaFuerte(String serial, CajaFuerteEntity cajaFuerte)
+            throws EntityNotFoundException {
         log.info("Iniciando proceso de actuaclizacion de caja fuerte");
 
         Optional<CajaFuerteEntity> cajaFuerteOptional = cajaFuerteRepository.findBySerial(serial);
@@ -52,14 +52,17 @@ public class CajaFuerteService {
         }
 
         CajaFuerteEntity existingCajaFuerte = cajaFuerteOptional.get();
-        if(cajaFuerte.getPrecio()!=null){
+        if (cajaFuerte.getPrecio() != null) {
             existingCajaFuerte.setPrecio(cajaFuerte.getPrecio());
         }
-        if(cajaFuerte.getEstado()!=null){
+        if (cajaFuerte.getEstado() != null) {
             existingCajaFuerte.setEstado(cajaFuerte.getEstado());
         }
-        if(cajaFuerte.getObservaciones()!=null){
+        if (cajaFuerte.getObservaciones() != null) {
             existingCajaFuerte.setObservaciones(cajaFuerte.getObservaciones());
+        }
+        if (cajaFuerte.getEmpleados() != null) {
+            existingCajaFuerte.setEmpleados(cajaFuerte.getEmpleados());
         }
 
         log.info("termina proceso de actualizacion de la caja fuerte");
@@ -67,7 +70,7 @@ public class CajaFuerteService {
     }
 
     @Transactional
-    public void deleteCajaFuerte(String serial) throws EntityNotFoundException{
+    public void deleteCajaFuerte(String serial) throws EntityNotFoundException {
         log.info("Inicia proceso de eliminacion de caja fuerte");
         Optional<CajaFuerteEntity> cajaFuerOptional = cajaFuerteRepository.findBySerial(serial);
         if (cajaFuerOptional.isEmpty()) {
@@ -79,20 +82,20 @@ public class CajaFuerteService {
     }
 
     @Transactional
-    public List<CajaFuerteEntity> getAll()throws EntityNotFoundException{
-        List<CajaFuerteEntity> cajasFuertes=cajaFuerteRepository.findAll();
-        if(cajasFuertes.isEmpty()){
+    public List<CajaFuerteEntity> getAll() throws EntityNotFoundException {
+        List<CajaFuerteEntity> cajasFuertes = cajaFuerteRepository.findAll();
+        if (cajasFuertes.isEmpty()) {
             throw new EntityNotFoundException("no hay cajas fuertes registradas");
 
         }
         return cajasFuertes;
     }
 
-
     @Transactional(readOnly = true)
     public List<CajaFuerteEntity> buscar(EstadoCajaFuerte estado, String referencia) {
-        return cajaFuerteRepository.buscar(estado, textoUtils.normalizar(referencia));
+        String normalizada = textoUtils.normalizar(referencia);
+        String patron = "%" + (normalizada == null ? "" : normalizada.toLowerCase()) + "%";
+        return cajaFuerteRepository.buscar(estado, patron);
     }
-
 
 }

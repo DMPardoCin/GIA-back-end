@@ -9,7 +9,7 @@ public class CajaFuerteDTO {
     private String serial;
     private Double precio;
     private EstadoCajaFuerte estadoCajaFuerte;
-    private String obervaciones;
+    private String observaciones;
     private ModeloCajaFuerteDTO modelo;
 
 }
