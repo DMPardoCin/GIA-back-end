@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.gia.entities.EstadoSolicitudCompra;
 import com.example.gia.entities.SolicitudCompraEntity;
 import com.example.gia.exceptions.EntityNotFoundException;
 import com.example.gia.exceptions.IllegalOperationException;
@@ -20,6 +21,8 @@ import lombok.extern.slf4j.Slf4j;
 public class SolicitudCompraService {
     @Autowired
     private SolicitudCompraRepository solicitudCompraRepository;
+
+    private TextoUtils textoUtils = new TextoUtils();
 
     @Transactional
     public SolicitudCompraEntity createSolicitudCompra(SolicitudCompraEntity solicitud)
@@ -56,5 +59,13 @@ public class SolicitudCompraService {
     @Transactional(readOnly = true)
     public List<SolicitudCompraEntity> buscar(LocalDate fecha) {
         return fecha == null ? solicitudCompraRepository.findAll() : solicitudCompraRepository.findByFecha(fecha);
+    }
+
+    @Transactional(readOnly = true)
+    public List<SolicitudCompraEntity> buscar(EstadoSolicitudCompra estado, String nombreArticulo) {
+
+        String normalizada= textoUtils.normalizar(nombreArticulo);
+        String patron = "%" + (normalizada == null ? "" : normalizada.toLowerCase()) + "%";
+        return solicitudCompraRepository.buscar(estado, patron);
     }
 }

@@ -25,7 +25,7 @@ public class DetalleCompraService {
         log.info("Iniciando creacion de detalle de compra");
         if (detalle != null && detalle.getNombreArticulo() != null && !detalle.getNombreArticulo().isBlank()
                 && detalle.getPrecio() != null && detalle.getCantidad() != null && detalle.getTipo() != null
-                && detalle.getProveedor() != null && detalle.getCompra() != null) {
+                && detalle.getCompra() != null) {
             return detalleCompraRepository.save(detalle);
         }
         throw new IllegalOperationException("Todos los campos obligatorios del detalle de compra deben estar llenos");
@@ -51,9 +51,6 @@ public class DetalleCompraService {
         if (detalle.getTipo() != null) {
             existing.setTipo(detalle.getTipo());
         }
-        if (detalle.getProveedor() != null) {
-            existing.setProveedor(detalle.getProveedor());
-        }
         if (detalle.getCompra() != null) {
             existing.setCompra(detalle.getCompra());
         }
@@ -68,14 +65,6 @@ public class DetalleCompraService {
         detalleCompraRepository.deleteById(id);
     }
 
-    @Transactional(readOnly = true)
-    public List<DetalleCompraEntity> getByProveedor(Long proveedorId) throws EntityNotFoundException {
-        List<DetalleCompraEntity> detalles = detalleCompraRepository.findByProveedorId(proveedorId);
-        if (detalles.isEmpty()) {
-            throw new EntityNotFoundException("No se encuentra detalle de compra con ese id de proveedor");
-        }
-        return detalles;
-    }
 
     @Transactional(readOnly = true)
     public List<DetalleCompraEntity> getByNombreArticulo(String nombreArticulo) throws EntityNotFoundException {

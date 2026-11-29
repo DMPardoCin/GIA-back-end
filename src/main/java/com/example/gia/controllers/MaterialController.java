@@ -13,10 +13,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.gia.dtos.MaterialDTO;
+
 import com.example.gia.entities.MaterialEntity;
 import com.example.gia.entities.TipoMaterial;
 import com.example.gia.exceptions.EntityNotFoundException;
@@ -65,5 +67,20 @@ public class MaterialController {
     @ResponseStatus(code = HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) throws EntityNotFoundException {
         materialService.deleteMaterial(id);
+    }
+
+    @GetMapping("/buscar")
+    @ResponseStatus(code = HttpStatus.OK)
+    public List<MaterialDTO> buscar(// parametros
+            @RequestParam(required = false) TipoMaterial tipo,
+            @RequestParam(required = false) String nombre) {
+        return materialService.buscar(tipo, nombre)
+                .stream()
+                .map(this::toMaterialDTO)
+                .collect(Collectors.toList());
+    }
+
+    private MaterialDTO toMaterialDTO(MaterialEntity entity) {
+        return modelMapper.map(entity, MaterialDTO.class);
     }
 }

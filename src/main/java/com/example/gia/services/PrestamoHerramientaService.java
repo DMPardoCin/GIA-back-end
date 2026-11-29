@@ -21,6 +21,8 @@ public class PrestamoHerramientaService {
     @Autowired
     private PrestamoHerramientaRepository prestamoHerramientaRepository;
 
+    private TextoUtils textoUtils = new TextoUtils();
+
     @Transactional
     public PrestamoHerramientaEntity createPrestamoHerramienta(PrestamoHerramientaEntity prestamo)
             throws IllegalOperationException {
@@ -79,5 +81,15 @@ public class PrestamoHerramientaService {
     @Transactional(readOnly = true)
     public List<PrestamoHerramientaEntity> getByHerramientaId(Long herramientaId) {
         return prestamoHerramientaRepository.findByHerramientaId(herramientaId);
+    }
+
+    @Transactional(readOnly = true)
+    public List<PrestamoHerramientaEntity> buscar(String herramienta, String empleado) {
+        String normalizada = textoUtils.normalizar(herramienta);
+        String patron = "%" + (normalizada == null ? "" : normalizada.toLowerCase()) + "%";
+
+        String normalizadaE = textoUtils.normalizar(empleado);
+        String patronE = "%" + (normalizadaE == null ? "" : normalizadaE.toLowerCase()) + "%";
+        return prestamoHerramientaRepository.buscar(patron, patronE);
     }
 }

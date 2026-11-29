@@ -33,13 +33,6 @@ public class DetalleCompraController {
     @Autowired
     private ModelMapper modelMapper;
 
-    @GetMapping("/proveedor/{proveedorId}")
-    @ResponseStatus(code = HttpStatus.OK)
-    public List<DetalleCompraDTO> getByProveedor(@PathVariable Long proveedorId) throws EntityNotFoundException {
-        return detalleCompraService.getByProveedor(proveedorId).stream()
-                .map(detalle -> modelMapper.map(detalle, DetalleCompraDTO.class))
-                .collect(Collectors.toList());
-    }
 
     @GetMapping("/buscar")
     @ResponseStatus(code = HttpStatus.OK)

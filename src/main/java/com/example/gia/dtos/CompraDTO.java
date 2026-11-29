@@ -8,5 +8,6 @@ import lombok.Data;
 public class CompraDTO {
     private String observaciones;
     private LocalDate fecha;
+    private ProveedorDTO proveedor;
     
 }

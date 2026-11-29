@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.gia.entities.CajaFuerteEntity;
+import com.example.gia.entities.EstadoCajaFuerte;
 import com.example.gia.entities.MaterialEntity;
 import com.example.gia.entities.TipoMaterial;
 import com.example.gia.exceptions.EntityNotFoundException;
@@ -20,6 +22,8 @@ import lombok.extern.slf4j.Slf4j;
 public class MaterialService {
     @Autowired
     private MaterialRepository materialRepository;
+
+    private TextoUtils textoUtils = new TextoUtils();
 
     @Transactional
     public MaterialEntity createMaterial(MaterialEntity material) throws IllegalOperationException {
@@ -67,4 +71,13 @@ public class MaterialService {
     public List<MaterialEntity> getByTipo(TipoMaterial tipo) {
         return materialRepository.findByTipo(tipo);
     }
+
+    @Transactional(readOnly = true)
+    public List<MaterialEntity> buscar(TipoMaterial tipo, String nombre) {
+        String normalizada = textoUtils.normalizar(nombre);
+        String patron = "%" + (normalizada == null ? "" : normalizada.toLowerCase()) + "%";
+        return materialRepository.buscar(tipo, nombre);
+    }
+
+
 }

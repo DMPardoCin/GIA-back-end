@@ -18,7 +18,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.gia.dtos.CajaFuerteDetailDTO;
 import com.example.gia.dtos.PrestamoHerramientaDTO;
+import com.example.gia.entities.CajaFuerteEntity;
+import com.example.gia.entities.EstadoCajaFuerte;
 import com.example.gia.entities.PrestamoHerramientaEntity;
 import com.example.gia.exceptions.EntityNotFoundException;
 import com.example.gia.exceptions.IllegalOperationException;
@@ -81,4 +84,20 @@ public class PrestamoHerramientaController {
     public void delete(@PathVariable Long id) throws EntityNotFoundException {
         prestamoHerramientaService.deletePrestamoHerramienta(id);
     }
+
+    @GetMapping("/buscar")
+    @ResponseStatus(code = HttpStatus.OK)
+    public List<PrestamoHerramientaDTO> buscar(// parametros
+            @RequestParam(required = false) String herramienta,
+            @RequestParam(required = false) String empleado) {
+        return prestamoHerramientaService.buscar(herramienta, empleado)
+                .stream()
+                .map(this::toPrestamoHerramientaDTO)
+                .collect(Collectors.toList());
+    }
+
+    private PrestamoHerramientaDTO toPrestamoHerramientaDTO(PrestamoHerramientaEntity entity) {
+        return modelMapper.map(entity, PrestamoHerramientaDTO.class);
+    }
+    
 }

@@ -8,7 +8,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.gia.entities.HerramientaEntity;
+import com.example.gia.entities.MaterialEntity;
 import com.example.gia.entities.TipoHerramienta;
+import com.example.gia.entities.TipoMaterial;
 import com.example.gia.exceptions.EntityNotFoundException;
 import com.example.gia.exceptions.IllegalOperationException;
 import com.example.gia.repositories.HerramientaRepository;
@@ -20,6 +22,8 @@ import lombok.extern.slf4j.Slf4j;
 public class HerramientaService {
     @Autowired
     private HerramientaRepository herramientaRepository;
+
+    private TextoUtils textoUtils = new TextoUtils();
 
     @Transactional
     public HerramientaEntity createHerramienta(HerramientaEntity herramienta) throws IllegalOperationException {
@@ -72,5 +76,12 @@ public class HerramientaService {
             throw new EntityNotFoundException("no hay herramientas de ese tipo registradas");
         }
         return herramientas;
+    }
+
+    @Transactional(readOnly = true)
+    public List<HerramientaEntity> buscar(TipoHerramienta tipo, String nombre) {
+        String normalizada = textoUtils.normalizar(nombre);
+        String patron = "%" + (normalizada == null ? "" : normalizada.toLowerCase()) + "%";
+        return herramientaRepository.buscar(tipo, nombre);
     }
 }

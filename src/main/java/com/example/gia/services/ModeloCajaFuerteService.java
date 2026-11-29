@@ -3,8 +3,12 @@ package com.example.gia.services;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 import java.util.Optional;
 
+import com.example.gia.entities.CajaFuerteEntity;
+import com.example.gia.entities.EstadoCajaFuerte;
 import com.example.gia.entities.ModeloCajaFuerteEntity;
 import com.example.gia.exceptions.EntityNotFoundException;
 import com.example.gia.exceptions.IllegalOperationException;
@@ -17,6 +21,8 @@ import lombok.extern.slf4j.Slf4j;
 public class ModeloCajaFuerteService {
     @Autowired
     private ModeloCajaFuerteRepository modeloCajaFuerteRepository;
+
+    private TextoUtils textoUtils = new TextoUtils();
 
     @Transactional
     public ModeloCajaFuerteEntity createModeloCajaFuerte(ModeloCajaFuerteEntity modelo)
@@ -63,5 +69,15 @@ public class ModeloCajaFuerteService {
             throw new EntityNotFoundException("modelo de caja fuerte no encontrado");
         }
         modeloCajaFuerteRepository.deleteById(referencia);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ModeloCajaFuerteEntity> buscar(String referencia, String descripcion) {
+        String normalizada = textoUtils.normalizar(referencia);
+        String normalizadaD = textoUtils.normalizar(descripcion);
+
+        String patron = "%" + (normalizada == null ? "" : normalizada.toLowerCase()) + "%";
+        String patronD = "%" + (normalizadaD == null ? "" : normalizadaD.toLowerCase()) + "%";
+        return modeloCajaFuerteRepository.buscar(patron, patronD);
     }
 }

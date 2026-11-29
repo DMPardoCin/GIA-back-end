@@ -13,12 +13,16 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.gia.dtos.HerraminetaDetailDTO;
+import com.example.gia.dtos.MaterialDTO;
 import com.example.gia.entities.HerramientaEntity;
+import com.example.gia.entities.MaterialEntity;
 import com.example.gia.entities.TipoHerramienta;
+import com.example.gia.entities.TipoMaterial;
 import com.example.gia.exceptions.EntityNotFoundException;
 import com.example.gia.exceptions.IllegalOperationException;
 import com.example.gia.services.HerramientaService;
@@ -74,4 +78,21 @@ public class HerramientaController {
     private HerraminetaDetailDTO toHerramientaDetailDTO(HerramientaEntity entity) {
         return modelMapper.map(entity, HerraminetaDetailDTO.class);
     }
+
+    @GetMapping("/buscar")
+    @ResponseStatus(code = HttpStatus.OK)
+    public List<HerraminetaDetailDTO> buscar(// parametros
+            @RequestParam(required = false) TipoHerramienta tipo,
+            @RequestParam(required = false) String nombre) {
+        return herramientaService.buscar(tipo, nombre)
+                .stream()
+                .map(this::toHerramientaDTO)
+                .collect(Collectors.toList());
+    }
+
+    private HerraminetaDetailDTO toHerramientaDTO(HerramientaEntity entity) {
+        return modelMapper.map(entity, HerraminetaDetailDTO.class);
+    }
+
+
 }

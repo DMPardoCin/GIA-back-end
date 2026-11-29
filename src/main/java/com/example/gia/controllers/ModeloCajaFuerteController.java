@@ -1,18 +1,26 @@
 package com.example.gia.controllers;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.gia.dtos.CajaFuerteDetailDTO;
 import com.example.gia.dtos.ModeloCajaFuerteDetailDTO;
+import com.example.gia.entities.CajaFuerteEntity;
+import com.example.gia.entities.EstadoCajaFuerte;
 import com.example.gia.entities.ModeloCajaFuerteEntity;
 import com.example.gia.exceptions.EntityNotFoundException;
 import com.example.gia.exceptions.IllegalOperationException;
@@ -51,4 +59,23 @@ public class ModeloCajaFuerteController {
     public void delete(@PathVariable String referencia) throws EntityNotFoundException {
         modeloCajaFuerteService.deleteModeloCajaFuerte(referencia);
     }
+
+
+    @GetMapping("/buscar")
+    @ResponseStatus(code = HttpStatus.OK)
+    public List<ModeloCajaFuerteDetailDTO> buscar(// parametros
+            @RequestParam(required = false) String referencia,
+            @RequestParam(required = false) String descripcion) {
+        return modeloCajaFuerteService.buscar(referencia, descripcion)
+                .stream()
+                .map(this::toModeloCajaFuerteDTO)
+                .collect(Collectors.toList());
+    }
+
+
+
+    private ModeloCajaFuerteDetailDTO toModeloCajaFuerteDTO(ModeloCajaFuerteEntity entity) {
+        return modelMapper.map(entity, ModeloCajaFuerteDetailDTO.class);
+    }
+    
 }

@@ -12,8 +12,7 @@ import lombok.Data;
 public class DetalleCompraEntity extends DetalleArticuloEntity{
 
     private Double precio;
-    @ManyToOne //relacion unidireccional
-    private ProveedorEntity proveedor;
+    
 
     @ManyToOne 
     @JoinColumn(name="id_compra")

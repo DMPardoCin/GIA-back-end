@@ -84,4 +84,18 @@ public class CompraController {
         dto.setObservaciones(entity.getObervaciones());
         return dto;
     }
+
+    @GetMapping("/buscar")
+    public List<CompraDetailDTO> buscar(
+            @RequestParam(required = false) String proveedor,
+            @RequestParam(required = false) String articulo) {
+        return compraService.buscar(proveedor, articulo)
+                .stream()
+                .map(this::toCompraDTO)
+                .collect(Collectors.toList());
+    }
+
+    private CompraDetailDTO toCompraDTO(CompraEntity entity) {
+        return modelMapper.map(entity, CompraDetailDTO.class);
+    }
 }

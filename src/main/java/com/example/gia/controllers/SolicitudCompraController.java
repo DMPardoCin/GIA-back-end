@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.gia.dtos.SolicitudCompraDetailDTO;
+import com.example.gia.entities.EstadoSolicitudCompra;
 import com.example.gia.entities.SolicitudCompraEntity;
 import com.example.gia.exceptions.EntityNotFoundException;
 import com.example.gia.exceptions.IllegalOperationException;
@@ -68,5 +69,12 @@ public class SolicitudCompraController {
 
     private SolicitudCompraDetailDTO toSolicitudCompraDetailDTO(SolicitudCompraEntity entity) {
         return modelMapper.map(entity, SolicitudCompraDetailDTO.class);
+    }
+
+    @GetMapping("/buscar")
+    public List<SolicitudCompraEntity> buscar(
+            @RequestParam(required = false) EstadoSolicitudCompra estado,
+            @RequestParam(required = false) String articulo) {
+        return solicitudCompraService.buscar(estado, articulo);
     }
 }

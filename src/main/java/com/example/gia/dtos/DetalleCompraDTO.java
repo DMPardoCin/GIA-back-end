@@ -10,6 +10,5 @@ public class DetalleCompraDTO {
     private Double cantidad;
     private TipoArticulo tipo;
     private String nombreArticulo;
-    private ProveedorDTO proveedor;
     private CompraDTO compra;
 }
