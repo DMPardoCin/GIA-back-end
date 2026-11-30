@@ -1,6 +1,7 @@
 package com.example.gia.dtos;
 
 import com.example.gia.entities.CargoEmpleado;
+import com.example.gia.entities.RolUsuario;
 
 import lombok.Data;
 
@@ -12,6 +13,7 @@ public class EmpleadoDTO {
     private String telefono;
     private String cedula;
     private CargoEmpleado cargo;
+    private RolUsuario rol;
     
 
 

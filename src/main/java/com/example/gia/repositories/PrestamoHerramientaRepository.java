@@ -18,6 +18,9 @@ public interface PrestamoHerramientaRepository extends JpaRepository<PrestamoHer
 
     List<PrestamoHerramientaEntity> findByHerramientaId(Long id);
 
+    // Prestamos abiertos (sin devolver) de una herramienta
+    long countByHerramientaIdAndFechaDevolucionIsNull(Long herramientaId);
+
     @Query("""
             SELECT p FROM PrestamoHerramientaEntity p
             LEFT JOIN p.herramienta h

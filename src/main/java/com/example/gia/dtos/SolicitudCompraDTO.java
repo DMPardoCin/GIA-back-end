@@ -9,6 +9,7 @@ import lombok.Data;
 @Data
 public class SolicitudCompraDTO {
 
+    private Long id;
     private LocalDate fecha;
     private EstadoSolicitudCompra estado;
     

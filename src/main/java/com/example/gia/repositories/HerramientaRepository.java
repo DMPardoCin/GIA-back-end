@@ -17,6 +17,8 @@ public interface HerramientaRepository extends JpaRepository<HerramientaEntity, 
 
     HerramientaEntity findByNombre(String nombre);
 
+    HerramientaEntity findFirstByNombreIgnoreCase(String nombre);
+
     @Query("""
             SELECT h FROM HerramientaEntity h
             WHERE (:tipo IS NULL OR h.tipo = :tipo)

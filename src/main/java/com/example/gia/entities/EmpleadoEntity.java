@@ -22,7 +22,12 @@ public class EmpleadoEntity extends PersonaEntity{
     
     @Enumerated(EnumType.STRING)
     private CargoEmpleado cargo;
-    
+
+    // RN01: rol de acceso al sistema; obligatorio, se valida en EmpleadoService.
+    // La columna admite null solo para no romper filas existentes al agregarla.
+    @Enumerated(EnumType.STRING)
+    private RolUsuario rol;
+
     @OneToMany (mappedBy = "empleado")
     private List<PrestamoHerramientaEntity>prestamos=new ArrayList<>();
 

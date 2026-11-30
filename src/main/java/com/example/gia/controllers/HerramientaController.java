@@ -64,7 +64,7 @@ public class HerramientaController {
     @PutMapping("/{id}")
     @ResponseStatus(code = HttpStatus.OK)
     public HerraminetaDetailDTO update(@PathVariable Long id, @RequestBody HerraminetaDetailDTO dto)
-            throws EntityNotFoundException {
+            throws EntityNotFoundException, IllegalOperationException {
         HerramientaEntity entity = herramientaService
                 .updateHerramienta(id, modelMapper.map(dto, HerramientaEntity.class));
         return toHerramientaDetailDTO(entity);

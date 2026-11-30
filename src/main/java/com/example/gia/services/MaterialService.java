@@ -25,14 +25,30 @@ public class MaterialService {
 
     private TextoUtils textoUtils = new TextoUtils();
 
+    /*
+     * RN03: si el material ya existe (mismo nombre, sin distinguir mayusculas) no
+     * se crea un registro nuevo; se incrementa la cantidad del existente.
+     */
     @Transactional
     public MaterialEntity createMaterial(MaterialEntity material) throws IllegalOperationException {
         log.info("Iniciando creacion de material");
-        if (material != null && material.getNombre() != null && !material.getNombre().isBlank()
-                && material.getTipo() != null && material.getCantidad() > 0) {
-            return materialRepository.save(material);
+        if (material == null || TextoUtils.normalizar(material.getNombre()) == null
+                || material.getTipo() == null || material.getCantidad() == null || material.getCantidad() <= 0) {
+            throw new IllegalOperationException("Nombre, tipo y cantidad (mayor a cero) de material son obligatorios");
         }
-        throw new IllegalOperationException("Nombre, tipo y cantidad de material son obligatorios");
+        String nombre = material.getNombre().trim();
+
+        MaterialEntity existente = materialRepository.findFirstByNombreIgnoreCase(nombre);
+        if (existente != null) {
+            int actual = existente.getCantidad() == null ? 0 : existente.getCantidad();
+            existente.setCantidad(actual + material.getCantidad());
+            log.info("Material '{}' ya existe, se incrementa su cantidad a {}", nombre, existente.getCantidad());
+            return materialRepository.save(existente);
+        }
+
+        material.setId(null);
+        material.setNombre(nombre);
+        return materialRepository.save(material);
     }
 
     @Transactional
@@ -45,7 +61,7 @@ public class MaterialService {
         if (material.getNombre() != null) {
             existing.setNombre(material.getNombre());
         }
-        if (material.getCantidad() != 0) {
+        if (material.getCantidad() != null && material.getCantidad() != 0) {
             existing.setCantidad(material.getCantidad());
         }
         if (material.getTipo() != null) {

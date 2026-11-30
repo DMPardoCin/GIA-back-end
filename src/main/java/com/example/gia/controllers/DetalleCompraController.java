@@ -55,7 +55,7 @@ public class DetalleCompraController {
     @PutMapping("/{id}")
     @ResponseStatus(code = HttpStatus.OK)
     public DetalleCompraDTO update(@PathVariable Long id, @RequestBody DetalleCompraDTO dto)
-            throws EntityNotFoundException {
+            throws EntityNotFoundException, IllegalOperationException {
         DetalleCompraEntity entity = detalleCompraService
                 .updateDetalleCompra(id, modelMapper.map(dto, DetalleCompraEntity.class));
         return modelMapper.map(entity, DetalleCompraDTO.class);

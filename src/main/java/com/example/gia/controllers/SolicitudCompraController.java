@@ -72,9 +72,11 @@ public class SolicitudCompraController {
     }
 
     @GetMapping("/buscar")
-    public List<SolicitudCompraEntity> buscar(
+    public List<SolicitudCompraDetailDTO> buscar(
             @RequestParam(required = false) EstadoSolicitudCompra estado,
             @RequestParam(required = false) String articulo) {
-        return solicitudCompraService.buscar(estado, articulo);
+        return solicitudCompraService.buscar(estado, articulo).stream()
+                .map(this::toSolicitudCompraDetailDTO)
+                .collect(Collectors.toList());
     }
 }

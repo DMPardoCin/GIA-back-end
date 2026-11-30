@@ -62,7 +62,7 @@ public class VentaController {
     @PutMapping("/{id}")
     @ResponseStatus(code = HttpStatus.OK)
     public VentaDTO update(@PathVariable Long id, @RequestBody VentaDetailDTO dto)
-            throws EntityNotFoundException {
+            throws EntityNotFoundException, IllegalOperationException {
         VentaEntity entity = ventaService.updateVenta(id, toVentaEntity(dto));
         return toVentaDTO(entity);
     }

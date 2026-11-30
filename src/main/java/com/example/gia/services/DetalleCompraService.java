@@ -23,17 +23,59 @@ public class DetalleCompraService {
     @Transactional
     public DetalleCompraEntity createDetalleCompra(DetalleCompraEntity detalle) throws IllegalOperationException {
         log.info("Iniciando creacion de detalle de compra");
-        if (detalle != null && detalle.getNombreArticulo() != null && !detalle.getNombreArticulo().isBlank()
-                && detalle.getPrecio() != null && detalle.getCantidad() != null && detalle.getTipo() != null
-                && detalle.getCompra() != null) {
-            return detalleCompraRepository.save(detalle);
+        validarDetalle(detalle);
+        if (detalle.getCompra() == null || detalle.getCompra().getId() == null) {
+            throw new IllegalOperationException("El detalle debe pertenecer a una compra");
         }
-        throw new IllegalOperationException("Todos los campos obligatorios del detalle de compra deben estar llenos");
+        validarNoRepetido(detalle.getCompra().getId(), detalle, null);
+        detalle.setId(null);
+        detalle.setNombreArticulo(detalle.getNombreArticulo().trim());
+        return detalleCompraRepository.save(detalle);
+    }
+
+    // Identifica un articulo dentro de una compra: mismo tipo y mismo nombre sin distinguir mayusculas
+    public static String claveArticulo(DetalleCompraEntity detalle) {
+        return detalle.getTipo() + "|" + detalle.getNombreArticulo().trim().toLowerCase();
+    }
+
+    /*
+     * RN06: un mismo articulo no puede aparecer dos veces en la misma compra.
+     * idExcluido permite ignorar el propio detalle cuando se actualiza.
+     */
+    private void validarNoRepetido(Long compraId, DetalleCompraEntity detalle, Long idExcluido)
+            throws IllegalOperationException {
+        String clave = claveArticulo(detalle);
+        for (DetalleCompraEntity otro : detalleCompraRepository.findByCompraId(compraId)) {
+            if (!otro.getId().equals(idExcluido) && claveArticulo(otro).equals(clave)) {
+                throw new IllegalOperationException(
+                        "El articulo '" + detalle.getNombreArticulo().trim() + "' ya esta en esta compra");
+            }
+        }
+    }
+
+    /*
+     * Valida los datos de un articulo comprado. La cantidad debe ser entera porque
+     * se suma al inventario, que maneja cantidades enteras.
+     */
+    public void validarDetalle(DetalleCompraEntity detalle) throws IllegalOperationException {
+        if (detalle == null || TextoUtils.normalizar(detalle.getNombreArticulo()) == null) {
+            throw new IllegalOperationException("El nombre del articulo es obligatorio");
+        }
+        if (detalle.getTipo() == null) {
+            throw new IllegalOperationException("El tipo del articulo es obligatorio");
+        }
+        Double cantidad = detalle.getCantidad();
+        if (cantidad == null || cantidad <= 0 || cantidad % 1 != 0) {
+            throw new IllegalOperationException("La cantidad del articulo debe ser un numero entero mayor a cero");
+        }
+        if (detalle.getPrecio() == null || detalle.getPrecio() < 0) {
+            throw new IllegalOperationException("El precio del articulo es obligatorio y no puede ser negativo");
+        }
     }
 
     @Transactional
     public DetalleCompraEntity updateDetalleCompra(Long id, DetalleCompraEntity detalle)
-            throws EntityNotFoundException {
+            throws EntityNotFoundException, IllegalOperationException {
         Optional<DetalleCompraEntity> detalleOptional = detalleCompraRepository.findById(id);
         if (detalleOptional.isEmpty()) {
             throw new EntityNotFoundException("detalle de compra no encontrado");
@@ -51,8 +93,14 @@ public class DetalleCompraService {
         if (detalle.getTipo() != null) {
             existing.setTipo(detalle.getTipo());
         }
-        if (detalle.getCompra() != null) {
+        if (detalle.getCompra() != null && detalle.getCompra().getId() != null) {
             existing.setCompra(detalle.getCompra());
+        }
+        // RN07 y RN06 tambien aplican al editar: se valida el detalle ya combinado
+        validarDetalle(existing);
+        existing.setNombreArticulo(existing.getNombreArticulo().trim());
+        if (existing.getCompra() != null) {
+            validarNoRepetido(existing.getCompra().getId(), existing, existing.getId());
         }
         return detalleCompraRepository.save(existing);
     }

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import com.example.gia.entities.CargoEmpleado;
 import com.example.gia.entities.EmpleadoEntity;
+import com.example.gia.entities.RolUsuario;
 
 @Repository 
 public interface EmpleadoRepository extends JpaRepository<EmpleadoEntity,Long>{
@@ -17,6 +18,7 @@ public interface EmpleadoRepository extends JpaRepository<EmpleadoEntity,Long>{
     EmpleadoEntity findByTelefono(String telefono0);
     EmpleadoEntity findByEmail(String email);
     List<EmpleadoEntity> findByCargo(CargoEmpleado cargo);
+    long countByRol(RolUsuario rol);
 
     @Query("""
             SELECT e FROM EmpleadoEntity e

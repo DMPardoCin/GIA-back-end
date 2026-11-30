@@ -68,7 +68,7 @@ public class CajaFuerteController {
     @ResponseStatus(code = HttpStatus.OK)
     public CajaFuerteDTO update(@PathVariable String serial,
             @RequestBody CajaFuerteDetailDTO dto)
-            throws EntityNotFoundException {
+            throws EntityNotFoundException, IllegalOperationException {
         CajaFuerteEntity actualizada = cajaFuerteService.updateCajaFuerte(serial, modelMapper.map(dto, CajaFuerteEntity.class));
         return modelMapper.map(actualizada, CajaFuerteDTO.class);
     }

@@ -14,6 +14,7 @@ import com.example.gia.entities.TipoMaterial;
 import com.example.gia.exceptions.EntityNotFoundException;
 import com.example.gia.exceptions.IllegalOperationException;
 import com.example.gia.repositories.HerramientaRepository;
+import com.example.gia.repositories.PrestamoHerramientaRepository;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -22,6 +23,9 @@ import lombok.extern.slf4j.Slf4j;
 public class HerramientaService {
     @Autowired
     private HerramientaRepository herramientaRepository;
+
+    @Autowired
+    private PrestamoHerramientaRepository prestamoHerramientaRepository;
 
     private TextoUtils textoUtils = new TextoUtils();
 
@@ -37,13 +41,20 @@ public class HerramientaService {
 
     @Transactional
     public HerramientaEntity updateHerramienta(Long id, HerramientaEntity herramienta)
-            throws EntityNotFoundException {
+            throws EntityNotFoundException, IllegalOperationException {
         Optional<HerramientaEntity> herramientaOptional = herramientaRepository.findById(id);
         if (herramientaOptional.isEmpty()) {
             throw new EntityNotFoundException("herramienta no encontrada");
         }
         HerramientaEntity existing = herramientaOptional.get();
-        if (herramienta.getCantidad() != 0) {
+        if (herramienta.getCantidad() != null && herramienta.getCantidad() != 0) {
+            // RN04: las herramientas prestadas siguen siendo del almacen; no se puede
+            // dejar una cantidad menor a las unidades que estan prestadas
+            long prestadas = prestamoHerramientaRepository.countByHerramientaIdAndFechaDevolucionIsNull(id);
+            if (herramienta.getCantidad() < prestadas) {
+                throw new IllegalOperationException(
+                        "La cantidad no puede ser menor a las " + prestadas + " unidades prestadas");
+            }
             existing.setCantidad(herramienta.getCantidad());
         }
         if (herramienta.getNombre() != null) {

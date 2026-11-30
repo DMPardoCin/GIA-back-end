@@ -31,6 +31,7 @@ public class ProveedorService {
                 && proveedor.getEmail() != null && !proveedor.getEmail().isBlank()
                 && proveedor.getTelefono() != null && !proveedor.getTelefono().isBlank()
                 && proveedor.getNIT() != null && !proveedor.getNIT().isBlank()) {
+            proveedor.setId(null); // un proveedor nuevo nunca debe sobrescribir uno existente
             return proveedorRepository.save(proveedor);
         }
         throw new IllegalOperationException("Todos los campos obligatorios del proveedor deben estar llenos");

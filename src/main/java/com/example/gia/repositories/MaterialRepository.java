@@ -13,6 +13,7 @@ import com.example.gia.entities.TipoMaterial;
 @Repository 
 public interface MaterialRepository extends JpaRepository<MaterialEntity,Long>{
     public MaterialEntity findByNombre(String nombre);
+    public MaterialEntity findFirstByNombreIgnoreCase(String nombre);
     public List<MaterialEntity> findByTipo(TipoMaterial tipo);
 
     @Query("""

@@ -53,7 +53,7 @@ public class CompraController {
 
     @PostMapping
     @ResponseStatus(code = HttpStatus.CREATED)
-    public CompraDetailDTO create(@RequestBody CompraDTO dto)
+    public CompraDetailDTO create(@RequestBody CompraDetailDTO dto)
             throws IllegalOperationException {
         CompraEntity entity = compraService.createCompra(toCompraEntity(dto));
         return toCompraDetailDTO(entity);
@@ -82,6 +82,9 @@ public class CompraController {
     private CompraDetailDTO toCompraDetailDTO(CompraEntity entity) {
         CompraDetailDTO dto = modelMapper.map(entity, CompraDetailDTO.class);
         dto.setObservaciones(entity.getObervaciones());
+        // ModelMapper reutiliza este mismo DTO como detalle.compra, lo que crea un
+        // ciclo compra -> detalles -> compra que rompe la serializacion JSON
+        dto.getDetalles().forEach(detalle -> detalle.setCompra(null));
         return dto;
     }
 
@@ -91,11 +94,7 @@ public class CompraController {
             @RequestParam(required = false) String articulo) {
         return compraService.buscar(proveedor, articulo)
                 .stream()
-                .map(this::toCompraDTO)
+                .map(this::toCompraDetailDTO)
                 .collect(Collectors.toList());
-    }
-
-    private CompraDetailDTO toCompraDTO(CompraEntity entity) {
-        return modelMapper.map(entity, CompraDetailDTO.class);
     }
 }

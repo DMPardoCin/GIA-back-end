@@ -81,14 +81,14 @@ public class EmpleadoController {
     @PutMapping("/{id}")
     @ResponseStatus(code = HttpStatus.OK)
     public EmpleadoDetailDTO update(@PathVariable Long id, @RequestBody EmpleadoDetailDTO dto)
-            throws EntityNotFoundException {
+            throws EntityNotFoundException, IllegalOperationException {
         EmpleadoEntity entity = empleadoService.updateEmpleado(id, modelMapper.map(dto, EmpleadoEntity.class));
         return toEmpleadoDetailDTO(entity);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(code = HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) throws EntityNotFoundException {
+    public void delete(@PathVariable Long id) throws EntityNotFoundException, IllegalOperationException {
         empleadoService.deleteEmpleado(id);
     }
 

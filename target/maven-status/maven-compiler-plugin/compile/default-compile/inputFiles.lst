@@ -1,57 +1,106 @@
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\controllers\CajaFuerteController.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\BaseEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\CajaFuerteEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\CargoEmpleado.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\ClienteEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\CompraEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\DetalleArticuloEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\DetalleCompraEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\DetalleSolicitudCompraEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\EmpleadoEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\EstadoCajaFuerte.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\HerramientaEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\ItemInventarioEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\ListaEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\ListaHerramientaEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\ListaMaterialEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\MaterialEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\ModeloCajaFuerteEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\PersonaEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\PrestamoHerramientaEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\ProveedorEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\SolicitudCompraEntity.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\TipoArticulo.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\TipoHerramienta.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\entities\TipoMaterial.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\exceptions\EntityNotFoundException.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\exceptions\IllegalOperationException.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\GiaApplication.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\CajaFuerteRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\ClienteRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\CompraRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\DetalleCompraRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\DetalleSolicitudCompraRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\EmpleadoRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\HerramientaRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\ListaHerramientaRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\ListaMaterialRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\MaterialRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\ModeloCajaFuerteRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\PrestamoHerramientaRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\ProveedorRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\repositories\SolicitudCompraRepository.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\CajaFuerteService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\ClienteService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\CompraService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\DetalleCompraService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\DetalleSolicitudCompraService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\EmpleadoService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\HerramientaService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\ListaHerramientaService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\ListaMaterialService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\MaterialService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\ModeloCajaFuerteService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\PrestamoHerramientaService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\ProveedorService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\SolicitudCompraService.java
-D:\Bases de Datos\GIA-back-end\src\main\java\com\example\gia\services\TextoUtils.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\config\ApplicationConfig.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\CajaFuerteController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\ClienteController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\CompraController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\DetalleCompraController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\DetalleSolicitudCompraController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\EmpleadoController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\HerramientaController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\ListaHerramientaController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\ListaMaterialController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\MaterialController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\ModeloCajaFuerteController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\PrestamoHerramientaController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\ProveedorController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\SolicitudCompraController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\UsuarioController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\VentaController.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\CajaFuerteDetailDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\CajaFuerteDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\ClienteDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\CompraDetailDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\CompraDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\DetalleCompraDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\DetalleSolicitudCompraDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\EmpleadoDetailDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\EmpleadoDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\HerramientaDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\HerraminetaDetailDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\ListaHerramientaDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\ListaMaterialDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\LoginDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\MaterialDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\ModeloCajaFuerteDetailDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\ModeloCajaFuerteDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\PrestamoHerramientaDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\ProveedorDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\SolicitudCompraDetailDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\SolicitudCompraDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\UsuarioDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\VentaDetailDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\dtos\VentaDTO.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\BaseEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\CajaFuerteEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\CargoEmpleado.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\ClienteEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\CompraEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\DetalleArticuloEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\DetalleCompraEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\DetalleSolicitudCompraEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\EmpleadoEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\EstadoCajaFuerte.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\EstadoSolicitudCompra.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\HerramientaEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\ItemInventarioEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\ListaEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\ListaHerramientaEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\ListaMaterialEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\MaterialEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\ModeloCajaFuerteEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\PersonaEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\PrestamoHerramientaEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\ProveedorEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\RolUsuario.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\SolicitudCompraEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\TipoArticulo.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\TipoHerramienta.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\TipoMaterial.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\UsuarioEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\VentaEntity.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\exceptions\CredencialesInvalidasException.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\exceptions\EntityNotFoundException.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\exceptions\IllegalOperationException.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\GiaApplication.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\CajaFuerteRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\ClienteRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\CompraRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\DetalleCompraRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\DetalleSolicitudCompraRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\EmpleadoRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\HerramientaRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\ListaHerramientaRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\ListaMaterialRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\MaterialRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\ModeloCajaFuerteRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\PrestamoHerramientaRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\ProveedorRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\SolicitudCompraRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\UsuarioRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\VentaRepository.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\CajaFuerteService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\ClienteService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\CompraService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\DetalleCompraService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\DetalleSolicitudCompraService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\EmpleadoService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\HerramientaService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\ListaHerramientaService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\ListaMaterialService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\MaterialService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\ModeloCajaFuerteService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\PrestamoHerramientaService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\ProveedorService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\SolicitudCompraService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\TextoUtils.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\UsuarioService.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\services\VentaService.java

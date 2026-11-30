@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -73,10 +74,20 @@ public class PrestamoHerramientaController {
     @PutMapping("/{id}")
     @ResponseStatus(code = HttpStatus.OK)
     public PrestamoHerramientaDTO update(@PathVariable Long id, @RequestBody PrestamoHerramientaDTO dto)
-            throws EntityNotFoundException {
+            throws EntityNotFoundException, IllegalOperationException {
         PrestamoHerramientaEntity entity = prestamoHerramientaService
                 .updatePrestamoHerramienta(id, modelMapper.map(dto, PrestamoHerramientaEntity.class));
         return modelMapper.map(entity, PrestamoHerramientaDTO.class);
+    }
+
+    // RN04: registra la devolucion de la herramienta (fecha opcional, por defecto hoy)
+    @PutMapping("/{id}/devolucion")
+    @ResponseStatus(code = HttpStatus.OK)
+    public PrestamoHerramientaDTO devolver(@PathVariable Long id,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha)
+            throws EntityNotFoundException, IllegalOperationException {
+        return modelMapper.map(prestamoHerramientaService.devolverHerramienta(id, fecha),
+                PrestamoHerramientaDTO.class);
     }
 
     @DeleteMapping("/{id}")

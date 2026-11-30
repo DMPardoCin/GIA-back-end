@@ -6,6 +6,7 @@ import lombok.Data;
 
 @Data 
 public class PrestamoHerramientaDTO {
+    private Long id;
     private LocalDate fechaPrestamo;
     private LocalDate fechaDevolucion;
     private String observaciones;
