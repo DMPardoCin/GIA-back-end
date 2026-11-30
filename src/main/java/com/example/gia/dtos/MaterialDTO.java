@@ -6,6 +6,7 @@ import lombok.Data;
 
 @Data 
 public class MaterialDTO {
+    private Long id;
     private Integer cantidad;
     private String nombre;
     private TipoMaterial tipo;

@@ -1,4 +1,5 @@
 C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\config\ApplicationConfig.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\config\RolCheckConstraintSync.java
 C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\CajaFuerteController.java
 C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\ClienteController.java
 C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\controllers\CompraController.java
@@ -69,6 +70,7 @@ C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\Usu
 C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\entities\VentaEntity.java
 C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\exceptions\CredencialesInvalidasException.java
 C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\exceptions\EntityNotFoundException.java
+C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\exceptions\GlobalExceptionHandler.java
 C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\exceptions\IllegalOperationException.java
 C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\GiaApplication.java
 C:\Users\janus\Documents\GIA-back-end\src\main\java\com\example\gia\repositories\CajaFuerteRepository.java

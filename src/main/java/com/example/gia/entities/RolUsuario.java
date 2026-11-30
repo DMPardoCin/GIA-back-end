@@ -25,7 +25,11 @@ public enum RolUsuario {
     // RN02: unico que registra empleados y proveedores y cambia roles; tiene acceso a todo
     ADMINISTRADOR(List.of("usuario", "empleado", "proveedor", "venta", "cliente", "caja_fuerte", "modelo_caja_fuerte",
             "lista_material", "lista_herramienta", "herramienta", "material", "prestamo_herramienta",
-            "solicitud_compra", "detalle_solicitud_compra", "compra", "detalle_compra"));
+            "solicitud_compra", "detalle_solicitud_compra", "compra", "detalle_compra")),
+
+    // Solo consulta: listados de empleados, ventas y compras para contabilidad.
+    // RN02: no registra ni modifica nada, ni gestiona usuarios o proveedores
+    CONTADOR(List.of("empleado", "venta", "compra"));
 
     private final List<String> modulos;
 

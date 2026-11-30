@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.example.gia.services.ReglasNegocioTest
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.331 s -- in com.example.gia.services.ReglasNegocioTest
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.979 s -- in com.example.gia.services.ReglasNegocioTest

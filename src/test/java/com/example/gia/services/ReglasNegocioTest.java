@@ -107,6 +107,12 @@ class ReglasNegocioTest {
         assertThat(RolUsuario.ADMINISTRADOR.getModulos()).contains("proveedor", "empleado", "usuario");
     }
 
+    @Test
+    void elContadorSoloConsultaEmpleadosVentasYCompras() {
+        assertThat(RolUsuario.CONTADOR.getModulos()).containsExactlyInAnyOrder("empleado", "venta", "compra");
+        assertThat(RolUsuario.CONTADOR.getModulos()).doesNotContain("proveedor", "usuario");
+    }
+
     @Nested
     @ExtendWith(MockitoExtension.class)
     class RN03_MaterialExistente {
