@@ -36,9 +36,10 @@ public class ClienteController {
     @GetMapping("/buscar")
     @ResponseStatus(code = HttpStatus.OK)
     public List<ClienteDTO> buscar(@RequestParam(required = false) String identificacion,
+            @RequestParam(required = false) String nombre,
             @RequestParam(required = false) String email,
             @RequestParam(required = false) String telefono) {
-        return clienteService.buscar(identificacion, email, telefono).stream()
+        return clienteService.buscar(nombre,identificacion, email, telefono).stream()
                 .map(cliente -> modelMapper.map(cliente, ClienteDTO.class))
                 .collect(Collectors.toList());
     }

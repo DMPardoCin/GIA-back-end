@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.gia.dtos.HerramientaDTO;
 import com.example.gia.dtos.HerraminetaDetailDTO;
 import com.example.gia.dtos.MaterialDTO;
 import com.example.gia.entities.HerramientaEntity;
@@ -81,7 +82,7 @@ public class HerramientaController {
 
     @GetMapping("/buscar")
     @ResponseStatus(code = HttpStatus.OK)
-    public List<HerraminetaDetailDTO> buscar(// parametros
+    public List<HerramientaDTO> buscar(// parametros
             @RequestParam(required = false) TipoHerramienta tipo,
             @RequestParam(required = false) String nombre) {
         return herramientaService.buscar(tipo, nombre)
@@ -90,8 +91,8 @@ public class HerramientaController {
                 .collect(Collectors.toList());
     }
 
-    private HerraminetaDetailDTO toHerramientaDTO(HerramientaEntity entity) {
-        return modelMapper.map(entity, HerraminetaDetailDTO.class);
+    private HerramientaDTO toHerramientaDTO(HerramientaEntity entity) {
+        return modelMapper.map(entity, HerramientaDTO.class);
     }
 
 

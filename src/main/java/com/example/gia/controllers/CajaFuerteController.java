@@ -46,8 +46,10 @@ public class CajaFuerteController {
     @ResponseStatus(code = HttpStatus.OK)
     public List<CajaFuerteDetailDTO> buscar(// parametros
             @RequestParam(required = false) EstadoCajaFuerte estado,
-            @RequestParam(required = false) String referencia) {
-        return cajaFuerteService.buscar(estado, referencia)
+            @RequestParam(required = false) String serial,
+            @RequestParam(required = false) String referencia,
+            @RequestParam(required = false) String encargado) {
+        return cajaFuerteService.buscar(estado, serial, referencia, encargado)
                 .stream()
                 .map(this::toCajaFuerteDTO)
                 .collect(Collectors.toList());
@@ -68,7 +70,7 @@ public class CajaFuerteController {
             @RequestBody CajaFuerteDetailDTO dto)
             throws EntityNotFoundException {
         CajaFuerteEntity actualizada = cajaFuerteService.updateCajaFuerte(serial, modelMapper.map(dto, CajaFuerteEntity.class));
-        return toCajaFuerteDTO(actualizada);
+        return modelMapper.map(actualizada, CajaFuerteDTO.class);
     }
 
     @DeleteMapping(value = "/{serial}")

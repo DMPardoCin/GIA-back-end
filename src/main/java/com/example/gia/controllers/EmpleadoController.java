@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -55,6 +56,17 @@ public class EmpleadoController {
     @ResponseStatus(code = HttpStatus.OK)
     public List<EmpleadoDetailDTO> getByCargo(@PathVariable CargoEmpleado cargo) throws EntityNotFoundException {
         return empleadoService.getByCargo(cargo).stream().map(this::toEmpleadoDetailDTO)
+                .collect(Collectors.toList());
+    }
+
+    @GetMapping("/buscar")
+    @ResponseStatus(code = HttpStatus.OK)
+    public List<EmpleadoDetailDTO> buscar(
+            @RequestParam(required = false) String nombre,
+            @RequestParam(required = false) CargoEmpleado cargo,
+            @RequestParam(required = false) String correo) {
+        return empleadoService.buscar(nombre, cargo, correo).stream()
+                .map(this::toEmpleadoDetailDTO)
                 .collect(Collectors.toList());
     }
 

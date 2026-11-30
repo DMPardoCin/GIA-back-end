@@ -21,6 +21,8 @@ public class EmpleadoService {
     @Autowired
     private EmpleadoRepository empleadoRepository;
 
+    private TextoUtils textoUtils = new TextoUtils();
+
     @Transactional
     public EmpleadoEntity createEmpleado(EmpleadoEntity empleado) throws IllegalOperationException {
         log.info("Iniciando creacion de empleado");
@@ -92,5 +94,16 @@ public class EmpleadoService {
             throw new EntityNotFoundException("no existen empleados con este cargo");
         }
         return empleados;
+    }
+
+    @Transactional(readOnly = true)
+    public List<EmpleadoEntity> buscar(String nombre, CargoEmpleado cargo, String correo) {
+        String nombreNormalizado = textoUtils.normalizar(nombre);
+        String patronNombre = "%" + (nombreNormalizado == null ? "" : nombreNormalizado.toLowerCase()) + "%";
+
+        String correoNormalizado = textoUtils.normalizar(correo);
+        String patronCorreo = "%" + (correoNormalizado == null ? "" : correoNormalizado.toLowerCase()) + "%";
+
+        return empleadoRepository.buscar(patronNombre, cargo, patronCorreo);
     }
 }

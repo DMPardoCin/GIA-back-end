@@ -2,6 +2,8 @@ package com.example.gia.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
@@ -26,6 +28,8 @@ public class CajaFuerteEntity {
     @Generated(event = EventType.INSERT)
     private String serial;
     private Double precio;
+
+    @Enumerated(EnumType.STRING)
     private EstadoCajaFuerte estado;
     private String observaciones;
 

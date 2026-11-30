@@ -3,9 +3,13 @@ package com.example.gia.services;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 import java.util.Optional;
 
+import com.example.gia.entities.HerramientaEntity;
 import com.example.gia.entities.ProveedorEntity;
+import com.example.gia.entities.TipoHerramienta;
 import com.example.gia.exceptions.EntityNotFoundException;
 import com.example.gia.exceptions.IllegalOperationException;
 import com.example.gia.repositories.ProveedorRepository;
@@ -17,6 +21,8 @@ import lombok.extern.slf4j.Slf4j;
 public class ProveedorService {
     @Autowired
     private ProveedorRepository proveedorRepository;
+    
+    private TextoUtils textoUtils = new TextoUtils();
 
     @Transactional
     public ProveedorEntity createProveedor(ProveedorEntity proveedor) throws IllegalOperationException {
@@ -79,4 +85,13 @@ public class ProveedorService {
     public ProveedorEntity buscarPorTelefono(String telefono) {
         return proveedorRepository.findByTelefono(telefono);
     }
+
+    @Transactional(readOnly = true)
+    public List<ProveedorEntity> buscar(String nombre) {
+        String normalizada = textoUtils.normalizar(nombre);
+        String patron = "%" + (normalizada == null ? "" : normalizada.toLowerCase()) + "%";
+        return proveedorRepository.buscar(nombre);
+    }
+
+    
 }

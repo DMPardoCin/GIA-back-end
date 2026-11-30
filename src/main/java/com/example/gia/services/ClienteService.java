@@ -16,30 +16,30 @@ import com.example.gia.repositories.ClienteRepository;
 
 import lombok.extern.slf4j.Slf4j;
 
-@Service 
-@Slf4j 
+@Service
+@Slf4j
 public class ClienteService {
-    @Autowired 
+    @Autowired
     private ClienteRepository clienteRepository;
 
-    private TextoUtils textoUtils=new TextoUtils();
+    private TextoUtils textoUtils = new TextoUtils();
 
-    @Transactional 
-    public ClienteEntity createCliente(ClienteEntity cliente)throws IllegalOperationException{
+    @Transactional
+    public ClienteEntity createCliente(ClienteEntity cliente) throws IllegalOperationException {
         log.info("Iniciando creacion de cliente");
-        if(cliente != null && cliente.getNombre() != null && !cliente.getNombre().isBlank()
+        if (cliente != null && cliente.getNombre() != null && !cliente.getNombre().isBlank()
                 && cliente.getEmail() != null && !cliente.getEmail().isBlank()
                 && cliente.getTelefono() != null && !cliente.getTelefono().isBlank()
-                && cliente.getIdentificacion() != null && !cliente.getIdentificacion().isBlank()){
+                && cliente.getIdentificacion() != null && !cliente.getIdentificacion().isBlank()) {
             return clienteRepository.save(cliente);
-        }else{
+        } else {
             throw new IllegalOperationException("Todos los campos deben estar llenos");
         }
 
-    } 
+    }
 
-    @Transactional 
-    public ClienteEntity updateCliente(Long id, ClienteEntity cliente)throws EntityNotFoundException{
+    @Transactional
+    public ClienteEntity updateCliente(Long id, ClienteEntity cliente) throws EntityNotFoundException {
         log.info("Iniciando proceso de actuaclizacion de cliente");
 
         Optional<ClienteEntity> clienteOptional = clienteRepository.findById(id);
@@ -48,16 +48,16 @@ public class ClienteService {
         }
 
         ClienteEntity existingCliente = clienteOptional.get();
-        if(cliente.getNombre()!=null){
+        if (cliente.getNombre() != null) {
             existingCliente.setNombre(cliente.getNombre());
         }
-        if(cliente.getEmail()!=null){
+        if (cliente.getEmail() != null) {
             existingCliente.setEmail(cliente.getEmail());
         }
-        if(cliente.getTelefono()!=null){
+        if (cliente.getTelefono() != null) {
             existingCliente.setTelefono(cliente.getTelefono());
         }
-        if(cliente.getIdentificacion()!=null){
+        if (cliente.getIdentificacion() != null) {
             existingCliente.setIdentificacion(cliente.getIdentificacion());
         }
 
@@ -66,7 +66,7 @@ public class ClienteService {
     }
 
     @Transactional
-    public void deleteCliente(Long id) throws EntityNotFoundException{
+    public void deleteCliente(Long id) throws EntityNotFoundException {
         log.info("Inicia proceso de eliminacion de cliente");
         Optional<ClienteEntity> clieOptional = clienteRepository.findById(id);
         if (clieOptional.isEmpty()) {
@@ -78,13 +78,19 @@ public class ClienteService {
     }
 
     @Transactional(readOnly = true)
-    public List<ClienteEntity> buscar(String cedula, String email, String telefono) {
-        return clienteRepository.buscar(
-                textoUtils.normalizar(cedula),
-                textoUtils.normalizar(email),
-                textoUtils.normalizar(telefono));
+    public List<ClienteEntity> buscar(String nombre,String cedula, String email, String telefono) {
+        String normalizada = textoUtils.normalizar(nombre);
+        String patron = "%" + (normalizada == null ? "" : normalizada.toLowerCase()) + "%";
+
+        String normalizadaC = textoUtils.normalizar(cedula);
+        String patronC = "%" + (normalizadaC == null ? "" : normalizadaC.toLowerCase()) + "%";
+
+        String normalizadaE = textoUtils.normalizar(email);
+        String patronE = "%" + (normalizadaE == null ? "" : normalizadaE.toLowerCase()) + "%";
+
+        String normalizadaT = textoUtils.normalizar(telefono);
+        String patronT = "%" + (normalizadaT == null ? "" : normalizadaT.toLowerCase()) + "%";
+        return clienteRepository.buscar(patron,patronC,patronE, patronT);
     }
-
-
 
 }

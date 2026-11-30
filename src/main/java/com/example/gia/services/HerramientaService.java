@@ -82,6 +82,6 @@ public class HerramientaService {
     public List<HerramientaEntity> buscar(TipoHerramienta tipo, String nombre) {
         String normalizada = textoUtils.normalizar(nombre);
         String patron = "%" + (normalizada == null ? "" : normalizada.toLowerCase()) + "%";
-        return herramientaRepository.buscar(tipo, nombre);
+        return herramientaRepository.buscar(tipo, patron);
     }
 }

@@ -76,7 +76,7 @@ public class MaterialService {
     public List<MaterialEntity> buscar(TipoMaterial tipo, String nombre) {
         String normalizada = textoUtils.normalizar(nombre);
         String patron = "%" + (normalizada == null ? "" : normalizada.toLowerCase()) + "%";
-        return materialRepository.buscar(tipo, nombre);
+        return materialRepository.buscar(tipo, patron);
     }
 
 

@@ -93,9 +93,26 @@ public class CajaFuerteService {
 
     @Transactional(readOnly = true)
     public List<CajaFuerteEntity> buscar(EstadoCajaFuerte estado, String referencia) {
-        String normalizada = textoUtils.normalizar(referencia);
-        String patron = "%" + (normalizada == null ? "" : normalizada.toLowerCase()) + "%";
-        return cajaFuerteRepository.buscar(estado, patron);
+        return buscar(estado, null, referencia, null);
+    }
+
+    @Transactional(readOnly = true)
+    public List<CajaFuerteEntity> buscar(EstadoCajaFuerte estado, String serial,
+            String referencia, String encargado) {
+
+        String serialPatron = (serial == null || serial.isBlank())
+                ? "%%"
+                : "%" + serial.trim().toLowerCase() + "%";
+
+        String referenciaPatron = (referencia == null || referencia.isBlank())
+                ? "%%"
+                : "%" + referencia.trim().toLowerCase() + "%";
+
+        String encargadoTexto = (encargado == null || encargado.isBlank())
+                ? ""
+                : encargado.trim().toLowerCase();
+
+        return cajaFuerteRepository.buscar(estado, serialPatron, referenciaPatron, encargadoTexto);
     }
 
 }

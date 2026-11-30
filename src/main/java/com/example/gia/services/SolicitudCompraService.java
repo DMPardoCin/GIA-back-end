@@ -28,7 +28,7 @@ public class SolicitudCompraService {
     public SolicitudCompraEntity createSolicitudCompra(SolicitudCompraEntity solicitud)
             throws IllegalOperationException {
         log.info("Iniciando creacion de solicitud de compra");
-        if (solicitud != null && solicitud.getFecha() != null) {
+        if (solicitud.getFecha() != null) {
             return solicitudCompraRepository.save(solicitud);
         }
         throw new IllegalOperationException("La fecha de solicitud es obligatoria");

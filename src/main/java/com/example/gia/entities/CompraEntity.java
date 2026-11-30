@@ -25,6 +25,6 @@ public class CompraEntity extends BaseEntity{
     private List<DetalleCompraEntity>detalles=new ArrayList<>();
 
     @OneToMany
-    @JoinColumn (name="id_solicitud_compra")
+    @JoinColumn (name="id_compra")
     private List<SolicitudCompraEntity>solicitudes=new ArrayList<>();
 }

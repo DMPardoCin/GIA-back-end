@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.gia.dtos.CajaFuerteDetailDTO;
+import com.example.gia.dtos.ModeloCajaFuerteDTO;
 import com.example.gia.dtos.ModeloCajaFuerteDetailDTO;
 import com.example.gia.entities.CajaFuerteEntity;
 import com.example.gia.entities.EstadoCajaFuerte;
@@ -63,7 +64,7 @@ public class ModeloCajaFuerteController {
 
     @GetMapping("/buscar")
     @ResponseStatus(code = HttpStatus.OK)
-    public List<ModeloCajaFuerteDetailDTO> buscar(// parametros
+    public List<ModeloCajaFuerteDTO> buscar(// parametros
             @RequestParam(required = false) String referencia,
             @RequestParam(required = false) String descripcion) {
         return modeloCajaFuerteService.buscar(referencia, descripcion)
@@ -74,8 +75,8 @@ public class ModeloCajaFuerteController {
 
 
 
-    private ModeloCajaFuerteDetailDTO toModeloCajaFuerteDTO(ModeloCajaFuerteEntity entity) {
-        return modelMapper.map(entity, ModeloCajaFuerteDetailDTO.class);
+    private ModeloCajaFuerteDTO toModeloCajaFuerteDTO(ModeloCajaFuerteEntity entity) {
+        return modelMapper.map(entity, ModeloCajaFuerteDTO.class);
     }
     
 }
